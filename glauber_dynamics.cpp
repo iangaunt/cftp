@@ -27,14 +27,14 @@ void step_forward(std::vector<int>& state, const Step& step, const Graph& g, dou
     }
 
     // Remove vertex if v is in the set
-    if (state[v] == 1 && step.u < 1.0 / (1.0 + lambda)) {
+    if (state[v] == IN && step.u < 1.0 / (1.0 + lambda)) {
         state[v] = OUT;
         return;
     }
     
     // Add vertex if v is not in the set 
     // and no neighbors are in the set
-    if (state[v] == 0 && step.u < lambda / (1.0 + lambda) && all_neighbors_out) {
+    if (state[v] == OUT && step.u < lambda / (1.0 + lambda) && all_neighbors_out) {
         state[v] = IN;
         return;
     }
